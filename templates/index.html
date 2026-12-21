@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Arslan Turizm | Ana Sayfa{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="hero-spark" aria-hidden="true">✦</span> Bartın çıkışlı yurt içi turlar</p>
+    <h1>Yolunuz <span>yeni hikâyelere</span> çıksın.</h1>
+    <p class="hero-audience">Bartın'dan kültür ve şehir turlarına katılmak isteyen gezginler için.</p>
+    <p class="hero-description">Arslan Turizm ile Karadeniz'in kıyısından Türkiye'nin farklı rotalarına uzanın; sıradaki keşfinizi kolayca seçin.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('icerikler') }}">Rotaları keşfet <span aria-hidden="true">→</span></a>
+      <span class="hero-note">Yeni duraklar, güzel anılar.</span>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="scene-sun"></div>
+    <div class="scene-cloud scene-cloud-one"></div>
+    <div class="scene-cloud scene-cloud-two"></div>
+    <div class="scene-mountain scene-mountain-back"></div>
+    <div class="scene-mountain scene-mountain-mid"></div>
+    <svg class="scene-route" viewBox="0 0 600 500" preserveAspectRatio="none">
+      <path d="M78 374 C130 270 204 312 250 338 S325 400 360 286 S456 265 528 128"></path>
+    </svg>
+    <div class="scene-mountain scene-mountain-front"></div>
+    <span class="scene-pin scene-pin-start"><span></span>BARTIN</span>
+    <span class="scene-pin scene-pin-end"><span></span>YENİ ROTALAR</span>
+    <div class="scene-stamp">
+      <span class="stamp-icon">↗</span>
+      <span><strong>10 rota</strong><small>tek çıkış noktası</small></span>
+    </div>
+    <div class="scene-caption">KEŞFET<span> · </span>YOLA ÇIK<span> · </span>ANILAR BİRİKTİR</div>
+  </div>
+</section>
+
+<section class="section home-highlights" aria-labelledby="tour-count-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Yolculuğunu planla</p>
+      <h2 id="tour-count-heading">Bir sonraki rotanız sizi bekliyor.</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('icerikler') }}">Tüm rotaları gör →</a>
+  </div>
+  <div class="highlight-grid">
+    <article class="highlight-card">
+      <span class="highlight-number">{{ tours|length }}</span>
+      <span class="highlight-label">Bartın çıkışlı tur paketi</span>
+    </article>
+    <article class="highlight-card">
+      <span class="highlight-number">15–50</span>
+      <span class="highlight-label">kişilik kontenjan</span>
+    </article>
+    <article class="highlight-card">
+      <span class="highlight-number">18–55</span>
+      <span class="highlight-label">yaş aralığı</span>
+    </article>
+  </div>
+</section>
+{% endblock %}

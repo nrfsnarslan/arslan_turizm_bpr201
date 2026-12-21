@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Arslan Turizm | Turlar{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Arslan Turizm rotaları</p>
+  <h1>Bartın'dan Türkiye'nin güzelliklerine.</h1>
+  <p>Size uygun tur paketini seçin; güzergâh, kontenjan, yaş sınırı ve avantajlı ücretleri karşılaştırın.</p>
+</section>
+
+<section class="section" aria-labelledby="tour-list-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Özenle seçilmiş güzergâhlar</p>
+      <h2 id="tour-list-heading">Yolculuğunuz için doğru tur paketi</h2>
+    </div>
+  </div>
+
+  <div class="search-panel">
+    <label for="tour-search">Tur paketi veya rota adına göre arayın</label>
+    <div class="search-controls">
+      <input id="tour-search" type="search" autocomplete="off" placeholder="Örnek: Bartın - Ankara">
+      <button class="button" id="clear-search" type="button">Temizle</button>
+    </div>
+    <p id="results-count" aria-live="polite">Tur paketleri hazırlanıyor...</p>
+  </div>
+
+  <p id="tour-load-error" class="message message-error" role="alert" hidden></p>
+  <div id="tour-list" class="tour-grid" aria-live="polite"></div>
+  <p id="empty-results" class="message" hidden>Aramanızla eşleşen tur paketi bulunamadı.</p>
+</section>
+{% endblock %}

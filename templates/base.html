@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arslan Turizm Bartın çıkışlı yurt içi turları">
+  <title>{% block title %}Arslan Turizm | Ana Sayfa{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">Arslan <span>Turizm</span></a>
+    <nav aria-label="Ana menü">
+      <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Ana Sayfa</a>
+      <a href="{{ url_for('icerikler') }}" {% if request.endpoint == 'icerikler' %}aria-current="page"{% endif %}>İçerikler</a>
+      <a href="{{ url_for('ekle') }}" {% if request.endpoint == 'ekle' %}aria-current="page"{% endif %}>Ekle</a>
+      <a href="{{ url_for('hakkinda') }}" {% if request.endpoint == 'hakkinda' %}aria-current="page"{% endif %}>Hakkında</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">Arslan Turizm · Bartın çıkışlı Türkiye turları</footer>
+</body>
+</html>

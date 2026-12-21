@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Arslan Turizm | Tur Ekle{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Tur paketi önerisi</p>
+  <h1>Yeni bir rota önerin.</h1>
+  <p>Tur paketi bilgilerinizi paylaşın; öneriniz Arslan Turizm listesine eklensin.</p>
+</section>
+
+<section class="form-panel">
+  <form id="content-form" action="{{ url_for('api_icerikler_create') }}" method="post">
+    <label for="baslik">Tur paketi başlığı</label>
+    <input id="baslik" name="baslik" type="text" maxlength="200" autocomplete="off"
+           aria-describedby="form-status">
+
+    <label for="aciklama">Tur açıklaması</label>
+    <textarea id="aciklama" name="aciklama" rows="4"></textarea>
+
+    <label for="bilgi">Ek bilgiler</label>
+    <textarea id="bilgi" name="bilgi" rows="4"></textarea>
+
+    <button class="button" type="submit">Tur paketini listeye ekle</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+{% endblock %}
